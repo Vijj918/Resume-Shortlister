@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart ATS Resume Screener</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Landing Page -->
+        <div id="landing-screen" class="screen active">
+            <div class="container">
+                <div class="hero-section">
+                    <div class="hero-icon">📊</div>
+                    <h1 class="hero-title">Smart ATS Resume Screener</h1>
+                    <p class="hero-description">
+                        Upload resumes, select job roles, define keywords, and get top 3 candidates automatically
+                    </p>
+                    <div class="hero-actions">
+                        <button id="start-screening-btn" class="btn btn--primary btn--lg">
+                            Start New Screening
+                        </button>
+                        <button id="view-instructions-btn" class="btn btn--outline btn--lg">
+                            View Instructions
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Job Role Selection Screen -->
+        <div id="role-selection-screen" class="screen">
+            <div class="container">
+                <div class="screen-header">
+                    <h2>Select Job Role &amp; Keywords</h2>
+                    <p>Choose a job role and customize the keywords for resume screening</p>
+                </div>
+                
+                <div class="role-selection-content">
+                    <div class="role-dropdown-container">
+                        <label for="role-select" class="form-label">Select Job Role</label>
+                        <select id="role-select" class="form-control role-select">
+                            <option value="">Choose a job role...</option>
+                        </select>
+                    </div>
+                    
+                    <div id="keywords-section" class="keywords-section hidden">
+                        <h3>Keywords for Selected Role</h3>
+                        <p class="keywords-description">Review and customize the keywords used for resume screening</p>
+                        
+                        <div id="keywords-container" class="keywords-container">
+                            <!-- Keywords will be populated here -->
+                        </div>
+                        
+                        <div class="custom-keyword-input">
+                            <label for="custom-keyword" class="form-label">Add Custom Keywords</label>
+                            <div class="input-with-button">
+                                <input type="text" id="custom-keyword" class="form-control" placeholder="Enter keyword and press Enter">
+                                <button id="add-keyword-btn" class="btn btn--secondary">Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="screen-actions">
+                    <button id="continue-upload-btn" class="btn btn--primary btn--lg" disabled>
+                        Continue to Upload Resumes
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resume Upload Screen -->
+        <div id="upload-screen" class="screen">
+            <div class="container">
+                <div class="screen-header">
+                    <h2>Upload Resumes</h2>
+                    <p>Upload multiple resume files for analysis (PDF, DOCX, TXT)</p>
+                </div>
+                
+                <div class="upload-content">
+                    <div id="drop-zone" class="drop-zone">
+                        <div class="drop-zone-icon">📁</div>
+                        <div class="drop-zone-text">
+                            <strong>Drag and drop resumes here</strong> or click to browse
+                        </div>
+                        <div class="drop-zone-formats">Supports PDF, DOCX, TXT files</div>
+                        <input type="file" id="file-input" multiple accept=".pdf,.docx,.txt" hidden>
+                    </div>
+                    
+                    <div id="uploaded-files" class="uploaded-files">
+                        <div class="files-header hidden">
+                            <h3>Uploaded Files</h3>
+                            <div id="files-count" class="files-count">0 resumes uploaded</div>
+                        </div>
+                        <div id="files-list" class="files-list">
+                            <!-- Uploaded files will appear here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="screen-actions">
+                    <button id="back-to-role-btn" class="btn btn--outline">Back to Role Selection</button>
+                    <button id="analyze-resumes-btn" class="btn btn--primary btn--lg" disabled>
+                        Analyze Resumes
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen loading-screen">
+            <div class="container">
+                <div class="loading-content">
+                    <div class="loading-spinner"></div>
+                    <h2>Analyzing resumes...</h2>
+                    <p>This may take a moment</p>
+                    <div class="loading-progress">
+                        <div id="loading-progress-bar" class="loading-progress-bar"></div>
+                    </div>
+                    <div id="loading-status" class="loading-status">Starting analysis...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Dashboard -->
+        <div id="results-screen" class="screen">
+            <div class="container">
+                <div class="screen-header">
+                    <h2>Resume Analysis Results</h2>
+                    <p>Based on keyword matching for the selected job role</p>
+                </div>
+                
+                <!-- Top 3 Candidates -->
+                <div class="top-candidates-section">
+                    <h3 class="section-title">🏆 Top 3 Recommended Candidates</h3>
+                    <div id="top-candidates" class="top-candidates-grid">
+                        <!-- Top 3 candidates will be populated here -->
+                    </div>
+                </div>
+                
+                <!-- All Candidates Table -->
+                <div class="all-candidates-section">
+                    <div class="section-header">
+                        <h3 class="section-title">All Candidates</h3>
+                        <div class="table-controls">
+                            <select id="sort-select" class="form-control">
+                                <option value="score">Sort by Score</option>
+                                <option value="name">Sort by Name</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table id="candidates-table" class="candidates-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Candidate Name</th>
+                                    <th>Match Score</th>
+                                    <th>Matched Keywords</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="candidates-table-body">
+                                <!-- Table rows will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="screen-actions">
+                    <button id="export-results-btn" class="btn btn--outline">Export Results</button>
+                    <button id="adjust-keywords-btn" class="btn btn--secondary">Adjust Keywords</button>
+                    <button id="new-screening-btn" class="btn btn--primary">Start New Screening</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions Modal -->
+        <div id="instructions-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>How to Use Smart ATS Resume Screener</h3>
+                    <button id="close-instructions" class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <ol class="instructions-list">
+                        <li>Select a job role from the dropdown (e.g., Data Analyst, Software Developer)</li>
+                        <li>Review and customize the pre-populated keywords for that role</li>
+                        <li>Add any custom keywords specific to your company or requirements</li>
+                        <li>Upload multiple resume files (PDF, DOCX, or TXT format)</li>
+                        <li>Click "Analyze Resumes" to start the screening process</li>
+                        <li>Review the top 3 recommended candidates and detailed analysis</li>
+                        <li>Export results or start a new screening session</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Candidate Details Modal -->
+        <div id="candidate-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="candidate-modal-title">Candidate Details</h3>
+                    <button id="close-candidate-modal" class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="candidate-score">
+                        <div class="score-display">
+                            <div id="candidate-score-value" class="score-value">0%</div>
+                            <div class="score-label">Match Score</div>
+                        </div>
+                    </div>
+                    
+                    <div class="keywords-analysis">
+                        <div class="matched-keywords">
+                            <h4>✅ Matched Keywords</h4>
+                            <div id="matched-keywords-list" class="keywords-tags">
+                                <!-- Matched keywords will be populated here -->
+                            </div>
+                        </div>
+                        
+                        <div class="missing-keywords">
+                            <h4>❌ Missing Keywords</h4>
+                            <div id="missing-keywords-list" class="keywords-tags">
+                                <!-- Missing keywords will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="keyword-frequency">
+                        <h4>📊 Keyword Frequency</h4>
+                        <div id="keyword-frequency-list" class="frequency-list">
+                            <!-- Keyword frequencies will be populated here -->
+                        </div>
+                    </div>
+                    
+                    <div class="recommendations">
+                        <h4>💡 Interview Recommendations</h4>
+                        <p id="interview-recommendations">Consider asking about the missing keywords during the interview.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
